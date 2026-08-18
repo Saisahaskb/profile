@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sahas | CSE Student Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 8% 50px;
+            background:
+                radial-gradient(circle at top right, #164e63 0%, transparent 35%),
+                radial-gradient(circle at bottom left, #312e81 0%, transparent 30%),
+                #0f172a;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero h2 {
+            color: #cbd5e1;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            max-width: 700px;
+            margin: auto;
+            font-size: 1.1rem;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .primary:hover {
+            background: #0ea5e9;
+            transform: translateY(-3px);
+        }
+
+        .secondary {
+            border: 1px solid #38bdf8;
+            color: #38bdf8;
+        }
+
+        .secondary:hover {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        /* Sections */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #38bdf8;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* About */
+        .about {
+            background: #111827;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .info-card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #334155;
+        }
+
+        .info-card p {
+            margin: 12px 0;
+            color: #cbd5e1;
+        }
+
+        .info-card strong {
+            color: #38bdf8;
+        }
+
+        /* Skills */
+        .skills-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #334155;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            color: #f8fafc;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: #94a3b8;
+        }
+
+        /* Hobbies */
+        .hobbies {
+            background: #111827;
+        }
+
+        .hobby-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .hobby {
+            width: 220px;
+            padding: 30px 20px;
+            text-align: center;
+            background: #1e293b;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .hobby:hover {
+            transform: scale(1.05);
+            background: #243449;
+        }
+
+        .hobby span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .hobby h3 {
+            color: #38bdf8;
+        }
+
+        /* Contact */
+        .contact-container {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-container p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            background: #1e293b;
+            padding: 20px 30px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+        }
+
+        .contact-card strong {
+            display: block;
+            color: #38bdf8;
+            margin-bottom: 5px;
+        }
+
+        .contact-card a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .contact-card a:hover {
+            color: #38bdf8;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #020617;
+            color: #64748b;
+        }
+
+        footer span {
+            color: #38bdf8;
+        }
+
+        /* Scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            nav ul li a {
+                font-size: 0.85rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 70px 5%;
+            }
+
+            .hero {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Sahas.</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Sahas</span></h1>
+
+            <h2>
+                <span id="typing"></span>
+            </h2>
+
+            <p>
+                I'm a 3rd year B.Tech Computer Science Engineering student
+                passionate about programming, app development and Artificial Intelligence.
+            </p>
+
+            <div class="buttons">
+                <a href="#about" class="btn primary">Explore My Portfolio</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-title reveal">
+            <h2>About Me</h2>
+            <p>Get to know me</p>
+        </div>
+
+        <div class="about-container reveal">
+
+            <div class="about-text">
+                <p>
+                    Hello! I'm <strong>Sahas</strong>, a passionate Computer Science
+                    Engineering student currently pursuing my B.Tech at
+                    <strong>CMR University</strong>.
+                </p>
+
+                <p>
+                    I enjoy solving problems through programming and exploring
+                    new technologies. My main interests include software development,
+                    mobile application development and Artificial Intelligence.
+                </p>
+
+                <p>
+                    I'm always excited to learn new technologies, build useful
+                    applications and turn ideas into real-world projects.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <p><strong>🎓 Education:</strong> B.Tech CSE</p>
+                <p><strong>🏫 University:</strong> CMR University</p>
+                <p><strong>📚 Year:</strong> 3rd Year</p>
+                <p><strong>💻 Interests:</strong> Programming, App Development & AI</p>
+                <p><strong>🚀 Goal:</strong> Build innovative technology</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-title reveal">
+            <h2>My Interests</h2>
+            <p>Technologies and areas I'm passionate about</p>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">💻</div>
+                <h3>Programming</h3>
+                <p>
+                    I enjoy solving problems, writing efficient code
+                    and learning different programming concepts.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">📱</div>
+                <h3>App Development</h3>
+                <p>
+                    I'm interested in creating useful and engaging
+                    mobile applications.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🤖</div>
+                <h3>Artificial Intelligence</h3>
+                <p>
+                    Exploring AI, intelligent systems and the future
+                    possibilities of machine learning.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>
+                    Building responsive and interactive websites
+                    using modern web technologies.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Hobbies Section -->
+    <section class="hobbies" id="hobbies">
+        <div class="section-title reveal">
+            <h2>My Hobbies</h2>
+            <p>Things I enjoy outside academics</p>
+        </div>
+
+        <div class="hobby-container">
+
+            <div class="hobby reveal">
+                <span>🏏</span>
+                <h3>Playing Cricket</h3>
+                <p>Enjoy playing cricket and spending time on the field.</p>
+            </div>
+
+            <div class="hobby reveal">
+                <span>🎤</span>
+                <h3>Singing</h3>
+                <p>Music and singing are some of my favorite ways to relax.</p>
+            </div>
+
+            <div class="hobby reveal">
+                <span>📚</span>
+                <h3>Reading Books</h3>
+                <p>I enjoy reading books and discovering new ideas.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-title reveal">
+            <h2>Let's Connect</h2>
+            <p>Feel free to get in touch with me</p>
+        </div>
+
+        <div class="contact-container reveal">
+
+            <p>
+                Whether you want to discuss technology, programming,
+                AI, app development or a project, I'd love to connect.
+            </p>
+
+            <div class="contact-info">
+
+                <div class="contact-card">
+                    <strong>📧 Email</strong>
+                    <a href="mailto:saisahas.kb@cmr.edu.in">
+                        saisahas.kb@cmr.edu.in
+                    </a>
+                </div>
+
+                <div class="contact-card">
+                    <strong>📱 Phone</strong>
+                    <a href="tel:9480017939">
+                        +91 9480017939
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © <span id="year"></span> Sahas. Built with ❤️ using HTML, CSS & JavaScript.
+        </p>
+    </footer>
+
+
+    <script>
+        // Typing animation
+        const roles = [
+            "B.Tech CSE Student",
+            "Programmer",
+            "App Development Enthusiast",
+            "AI Enthusiast"
+        ];
+
+        let roleIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        const typingElement = document.getElementById("typing");
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+
+            if (!deleting) {
+                typingElement.textContent =
+                    currentRole.substring(0, charIndex + 1);
+
+                charIndex++;
+
+                if (charIndex === currentRole.length) {
+                    deleting = true;
+                    setTimeout(typeEffect, 1500);
+                    return;
+                }
+            } else {
+                typingElement.textContent =
+                    currentRole.substring(0, charIndex - 1);
+
+                charIndex--;
+
+                if (charIndex === 0) {
+                    deleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                }
+            }
+
+            setTimeout(typeEffect, deleting ? 60 : 100);
+        }
+
+        typeEffect();
+
+
+        // Reveal sections when scrolling
+        const revealElements = document.querySelectorAll(".reveal");
+
+        function revealOnScroll() {
+            revealElements.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealOnScroll);
+
+        revealOnScroll();
+
+
+        // Dynamic copyright year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
